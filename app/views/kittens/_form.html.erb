@@ -1,0 +1,36 @@
+<%= form_with model: @kitten do |form| %>
+  <div>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+    <% @kitten.errors.full_messages_for(:name).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :age %><br>
+    <%= form.number_field :age %> month(s) old <br>
+    <% @kitten.errors.full_messages_for(:age).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+   <div>
+    <%= form.label :cuteness %><br>
+    <%= form.select :cuteness, [["Mischievous Child", "Mischievous Child"], ["Just Adorable", "Just Adorable"], ["The Most Cuddly Thing", "The Most Cuddly Thing"]] %><br>
+    <% @kitten.errors.full_messages_for(:cuteness).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+  <div>
+   <%= form.label :softness %><br>
+    <%= form.select :softness, [["Floofy", "Floofy"], ["Fluffy", "Fluffy"], ["Furry", "Furry"]] %><br>
+    <% @kitten.errors.full_messages_for(:softness).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div><br>
+
+    <%= form.submit %>
+
+  <% end %>

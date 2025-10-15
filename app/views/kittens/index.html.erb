@@ -1,0 +1,11 @@
+<h1>Kittens</h1>
+
+<ul>
+<% @kittens.each do |kitten| %>
+
+<li> <%= link_to kitten.name, kitten %> <br> <%= button_to "Please don't touch!", kitten_path(kitten), method: :delete, data: {turbo_confirm: "Kill #{kitten.name}?"} %> </li>
+
+<% end %>
+</ul>
+
+<%= button_to "Summon a new kitten", new_kitten_path, method: :get %> </li>
